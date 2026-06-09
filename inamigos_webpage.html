@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InAmigos Foundation – Together We Change Lives</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #2d7a4f;
+      --green-light:#e6f4ec;
+      --gold:       #e8a020;
+      --dark:       #1a2a1e;
+      --text:       #2e3b30;
+      --muted:      #6b7c6d;
+      --white:      #ffffff;
+      --bg:         #f7faf8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      color: var(--white);
+      font-family: 'Merriweather', serif;
+      font-size: 1.2rem;
+      letter-spacing: .5px;
+    }
+    .nav-logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a {
+      color: #cdd9cf;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #1e4d2b 60%, #2d7a4f 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 90px 5% 80px;
+    }
+    .hero-eyebrow {
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.25;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 36px;
+      color: #b8d4bf;
+      font-size: 1.05rem;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 13px 30px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.45);
+      color: var(--white);
+      padding: 13px 30px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .stat-item {
+      padding: 28px 48px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .stat-label { font-size: .8rem; opacity: .8; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 72px 5%; }
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      max-width: 640px;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-img {
+      width: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      height: 360px;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .badge {
+      background: var(--green-light);
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: .4px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .project-card {
+      background: var(--bg);
+      border-radius: 6px;
+      border: 1px solid #d9e8dc;
+      padding: 28px 26px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 24px rgba(45,122,79,.12);
+      transform: translateY(-3px);
+    }
+    .project-icon { font-size: 2rem; margin-bottom: 14px; }
+    .project-tag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .project-card h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .project-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── IMPACT ── */
+    .impact-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .impact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .impact-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .impact-item h4 {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .impact-item p { font-size: .85rem; color: var(--muted); }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-cell {
+      background: var(--green-light);
+      border-radius: 5px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      overflow: hidden;
+    }
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark), #1e4d2b);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 5%;
+    }
+    .cta-section h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      color: #b8d4bf;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .cta-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cta-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 6px;
+      padding: 28px 30px;
+      text-align: center;
+      min-width: 200px;
+      flex: 1;
+    }
+    .cta-card .cta-icon { font-size: 2rem; margin-bottom: 12px; }
+    .cta-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .cta-card p { font-size: .83rem; color: #b8d4bf; margin-bottom: 18px; }
+    .cta-card a {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .cta-card a:hover { opacity: .85; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #8da491;
+      text-align: center;
+      padding: 32px 5%;
+      font-size: .85rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .stat-item { padding: 20px 28px; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">In<span>Amigos</span> Foundation</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#join">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">#InAmigos &nbsp;|&nbsp; Chhattisgarh, India</p>
+  <h1>Together We Can Build a Kinder, More Equal Society</h1>
+  <p>InAmigos Foundation works across India, empowering communities through education, food, women's rights, animal welfare, and the environment.</p>
+  <div class="hero-btns">
+    <a href="#join" class="btn-primary">Join Us Today</a>
+    <a href="#projects" class="btn-outline">Our Projects</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Volunteers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">28</div>
+    <div class="stat-label">States</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50,000+</div>
+    <div class="stat-label">Beneficiaries</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30,000+</div>
+    <div class="stat-label">Interns Trained</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Key Projects</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">🤝</div>
+    <div class="about-text">
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">InAmigos Foundation</h2>
+      <p>Founded on <strong>September 23, 2020</strong> by <strong>Mr. Govind Shukla</strong>, InAmigos Foundation is a Section 8 registered non-profit organisation based in Bilaspur, Chhattisgarh. We stand for unity, compassion, and collective action.</p>
+      <p>In a world that often feels divided, we exist to bridge the gap — bringing hope and tangible support to underserved communities across 28 states of India, through education, food, women's empowerment, environmental care, and animal welfare.</p>
+      <div class="badge-row">
+        <span class="badge">ISO 9001:2015</span>
+        <span class="badge">80G & 12A Certified</span>
+        <span class="badge">CSR-1 Registered</span>
+        <span class="badge">NITI Aayog</span>
+        <span class="badge">Section 8 NGO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Ongoing Initiatives</p>
+    <h2 class="section-title">Our 6 Key Projects</h2>
+    <p class="section-desc">Each project targets a root cause of inequality — together they form a holistic approach to community development.</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🍽️</div>
+      <div class="project-tag">Food &amp; Clothing</div>
+      <h3>Project SEVA</h3>
+      <p>Distributing food and clothing to homeless and underprivileged communities. Ensuring no one sleeps on an empty stomach or without warmth.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📚</div>
+      <div class="project-tag">Education</div>
+      <h3>Project Bachpanshala</h3>
+      <p>Providing quality education to underprivileged children. Nurturing young minds and building bright futures for every child in need.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🐾</div>
+      <div class="project-tag">Animal Welfare</div>
+      <h3>Project Jeev</h3>
+      <p>Animal rescue, protection, and feeding drives. Because compassion extends to all living beings, not just humans.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">👩</div>
+      <div class="project-tag">Women Empowerment</div>
+      <h3>Project Udaan</h3>
+      <p>Empowering women through skill development programs and financial independence, enabling them to soar towards a brighter future.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🌱</div>
+      <div class="project-tag">Environment</div>
+      <h3>Project Prakriti</h3>
+      <p>Tree plantation drives, sustainability campaigns, and environmental conservation efforts. Planting hope for a greener tomorrow.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💼</div>
+      <div class="project-tag">Skill Development</div>
+      <h3>Project Vikas</h3>
+      <p>Enhancing employability of youth through professional and digital skill development. Over 30,000 interns trained across India.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div style="max-width:1100px;margin:0 auto 40px;">
+    <p class="section-label">Why It Matters</p>
+    <h2 class="section-title">Social Impact of Our Work</h2>
+    <p class="section-desc">Every project directly addresses a real problem faced by millions of Indians today.</p>
+  </div>
+  <div class="impact-list">
+    <div class="impact-item">
+      <div class="impact-icon">🎓</div>
+      <div>
+        <h4>Breaking the Poverty–Education Cycle</h4>
+        <p>Quality education opens doors for children from low-income families who would otherwise have none.</p>
+      </div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-icon">🌍</div>
+      <div>
+        <h4>Fighting Climate Change Locally</h4>
+        <p>Tree plantation and sustainability drives create measurable environmental impact at the grassroots level.</p>
+      </div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-icon">💪</div>
+      <div>
+        <h4>Empowering Women Economically</h4>
+        <p>Skill training gives women financial independence, reducing inequality and strengthening families.</p>
+      </div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-icon">🐕</div>
+      <div>
+        <h4>Protecting Voiceless Animals</h4>
+        <p>Rescue and feeding programs provide safety nets for stray and injured animals across communities.</p>
+      </div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-icon">🙏</div>
+      <div>
+        <h4>Ending Hunger &amp; Homelessness</h4>
+        <p>Regular food and clothing drives ensure basic dignity for the most vulnerable members of society.</p>
+      </div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-icon">🚀</div>
+      <div>
+        <h4>Building India's Youth Workforce</h4>
+        <p>Project Vikas equips young Indians with digital and professional skills for 21st-century jobs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="max-width:1100px;margin:0 auto 40px;">
+    <p class="section-label">In Action</p>
+    <h2 class="section-title">Moments from the Field</h2>
+    <p class="section-desc">Snapshots of our volunteers, projects, and the communities we serve.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-cell"><img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="InAmigos Activity" onerror="this.style.display='none';this.parentElement.innerHTML='📸'"/></div>
+    <div class="gallery-cell"><img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="InAmigos Activity" onerror="this.style.display='none';this.parentElement.innerHTML='🌱'"/></div>
+    <div class="gallery-cell"><img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="InAmigos Activity" onerror="this.style.display='none';this.parentElement.innerHTML='👐'"/></div>
+    <div class="gallery-cell"><img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" alt="InAmigos Activity" onerror="this.style.display='none';this.parentElement.innerHTML='📚'"/></div>
+    <div class="gallery-cell">🍽️</div>
+    <div class="gallery-cell">🐾</div>
+    <div class="gallery-cell">👩‍🏫</div>
+    <div class="gallery-cell">🤝</div>
+  </div>
+</section>
+
+<!-- CTA / JOIN -->
+<section class="cta-section" id="join">
+  <h2>Be the Change — Join InAmigos Today</h2>
+  <p>Whether you want to volunteer on the ground, donate to a cause, or support us as an intern — every action counts.</p>
+  <div class="cta-cards">
+    <div class="cta-card">
+      <div class="cta-icon">🙋</div>
+      <h3>Volunteer</h3>
+      <p>Work at ground level with our projects across India.</p>
+      <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank">Sign Up</a>
+    </div>
+    <div class="cta-card">
+      <div class="cta-icon">💛</div>
+      <h3>Donate</h3>
+      <p>Even ₹200 can make a real difference in someone's life.</p>
+      <a href="https://rzp.io/l/kWQ87HP" target="_blank">Donate Now</a>
+    </div>
+    <div class="cta-card">
+      <div class="cta-icon">🎓</div>
+      <h3>Intern</h3>
+      <p>Join Project Vikas and develop your professional skills.</p>
+      <a href="https://inamigosfoundation.org.in/became-volunteer" target="_blank">Apply Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px;">
+    📍 Ward No. 5, Gram Post Sipat Ujwal Nagar, Bilaspur, Chhattisgarh – 495555 &nbsp;|&nbsp;
+    📞 +91 626 730 9902 &nbsp;|&nbsp;
+    ✉️ <a href="mailto:support@inamigosfoundation.org.in">support@inamigosfoundation.org.in</a>
+  </p>
+  <p>
+    <a href="https://inamigosfoundation.org.in" target="_blank">inamigosfoundation.org.in</a>
+    &nbsp;|&nbsp; © 2024 InAmigos Foundation. All Rights Reserved.
+  </p>
+  <p style="margin-top:8px; font-size:.78rem; opacity:.6;">#InAmigos &nbsp; #IAFVolunteers &nbsp; #TogetherWeChange</p>
+</footer>
+
+</body>
+</html>
